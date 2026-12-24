@@ -70,7 +70,7 @@ h2 {
 }
 
 #studio {
-  font-size: 13px;
+  font-size: 12px;
 }
 
 #studio span,
@@ -87,7 +87,7 @@ h2 {
 }
 
 #size {
-  font-size: 13px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -108,36 +108,9 @@ h2 {
   width: 100%;
 }
 
-:is(button, a, #preview):focus-visible {
+:is(#languages button, a, #preview):focus-visible {
   outline: 3px solid rgb(from var(--foreground) r g b / 30%);
   outline-offset: 0;
-}
-
-button {
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-}
-
-button:disabled {
-  opacity: 0.5;
-}
-
-kbd {
-  display: inline-block;
-  min-width: 20px;
-  margin-left: 4px;
-  padding: 0 4px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 18px;
-  text-align: center;
 }
 
 .actions {
@@ -146,38 +119,12 @@ kbd {
   gap: 8px;
 }
 
-.primary,
-.secondary {
+.actions .ui-button {
   flex: 1;
-  min-height: var(--control-height);
   padding: 0 8px;
-  border-radius: var(--control-radius);
-  font-weight: 600;
-  white-space: nowrap;
 }
 
-.primary {
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.primary:hover {
-  background: color-mix(in oklab, var(--foreground) 90%, var(--background));
-}
-
-.secondary {
-  border: 1px solid var(--line);
-}
-
-.secondary:hover {
-  background: var(--hover);
-}
-
-#update {
-  flex: none;
-}
-
-#open {
+.actions #open {
   flex-basis: 100%;
 }
 
@@ -190,7 +137,7 @@ kbd {
 }
 
 #note {
-  font-size: 13px;
+  font-size: 12px;
 }
 
 #install {
@@ -206,7 +153,7 @@ footer {
   padding-top: 12px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 #languages {
@@ -215,7 +162,11 @@ footer {
 }
 
 #languages button {
+  border: 0;
   padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   border-bottom: 1px solid transparent;
 }
 

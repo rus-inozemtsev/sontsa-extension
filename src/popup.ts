@@ -349,7 +349,7 @@ translate();
 install.href = DOWNLOAD_URL;
 openButton.hidden = !IS_MAC;
 if (!IS_MAC) {
-  saveButton.className = "primary";
+  saveButton.className = "ui-button ui-button-primary";
 }
 openButton.addEventListener("click", open);
 saveButton.addEventListener("click", save);
