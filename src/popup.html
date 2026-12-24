@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-product="sontsa">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sontsa</title>
+    <link rel="stylesheet" href="./popup.css" />
+    <script type="module" src="./popup.ts"></script>
+  </head>
+  <body>
+    <header>
+      <img src="./mark.svg" alt="" width="24" height="24" />
+      <h1>Sontsa</h1>
+      <a id="studio" class="muted" target="_blank" rel="noreferrer"
+        >by <span>plotno</span></a
+      >
+    </header>
+
+    <div id="section">
+      <h2 id="title"></h2>
+      <span id="size" class="muted"></span>
+    </div>
+
+    <div id="preview" role="img" tabindex="0" hidden>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <p id="status" role="status"></p>
+    <p id="note" class="muted" hidden></p>
+
+    <div class="actions" id="busy">
+      <button id="cancel" type="button" class="secondary">
+        <span></span> <kbd>Esc</kbd>
+      </button>
+    </div>
+    <div class="actions" id="actions" hidden>
+      <button id="open" type="button" class="primary">
+        <span></span> <kbd>↩</kbd>
+      </button>
+      <button id="save" type="button" class="secondary">
+        <span></span> <kbd>S</kbd>
+      </button>
+      <button id="copy" type="button" class="secondary">
+        <span></span> <kbd>C</kbd>
+      </button>
+    </div>
+    <div class="actions" id="problem" hidden>
+      <button id="again" type="button" class="primary">
+        <span></span> <kbd>↩</kbd>
+      </button>
+    </div>
+    <a id="install" target="_blank" rel="noreferrer" hidden></a>
+
+    <footer>
+      <a id="website" target="_blank" rel="noreferrer">sontsa.plotno.by</a>
+      <div id="languages" role="group"></div>
+    </footer>
+  </body>
+</html>

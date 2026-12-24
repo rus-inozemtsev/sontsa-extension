@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Sontsa",
+  "version": "0.0.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "homepage_url": "https://sontsa.plotno.by",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqETWyckxCYZ7zaDPsZe8yJ4GHaOKyeJKa3aVSW+AjaIncMPEI7YuaKdtt9+O655bJShsx1mDVTOMbii/H4UyIl4lPuD+EEWPIn6gFrPrWaembWILrFmX7k7aWdXmoMrw4E8b1V+vRYh8Dp3Qs+s6/lgIBLo/vFf93mcBlwx02PBFRx3Lm/ZvOM32ZTjBjVTt0ZEUZoDuvos20eu7qzhfcLAhTMjPeVOYaQG49Uv0M4Mk4xZg3BDliAeffqMXb4VdRnf9gskAoEtHKVmg6KpE0q3q4cJGlt5rcXuXBnB3Jj5i57+DJOXKxLUGHKHka51Gl5sT56/mSlJ6zOcuAOSyTwIDAQAB",
+  "permissions": ["activeTab", "scripting", "nativeMessaging"],
+  "action": {
+    "default_title": "__MSG_action__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "MacCtrl+Shift+S"
+      }
+    }
+  }
+}

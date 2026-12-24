@@ -1,0 +1,6 @@
+{
+  "description": {
+    "message": "Takes a picture of a whole page, from top to bottom, and opens it in the Sontsa app if you like."
+  },
+  "action": { "message": "Capture the whole page" }
+}

@@ -1,0 +1,225 @@
+/**
+ * @see https://developer.chrome.com/docs/extensions/develop/ui/add-popup
+ * @see https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face
+ */
+@import "./plotno.css";
+
+@font-face {
+  font-family: Commissioner;
+  font-weight: 400 700;
+  font-style: oblique 0deg 12deg;
+  src: url("./fonts/commissioner.woff2") format("woff2");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 360px;
+  margin: 0;
+  padding: 16px;
+  background: var(--background);
+  color: var(--foreground);
+  font: 400 14px/20px var(--font-main);
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+}
+
+h1 {
+  margin: 0 8px 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#section {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+#studio {
+  font-size: 13px;
+}
+
+#studio span,
+#website {
+  border-bottom: 1px solid rgb(from var(--foreground) r g b / 25%);
+}
+
+:is(#studio, #website):hover {
+  color: var(--foreground);
+}
+
+:is(#studio:hover span, #website:hover) {
+  border-color: currentColor;
+}
+
+#size {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+#preview {
+  height: 220px;
+  overflow: hidden auto;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+}
+
+:is(button, a, #preview):focus-visible {
+  outline: 3px solid rgb(from var(--foreground) r g b / 30%);
+  outline-offset: 0;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primary,
+.secondary {
+  flex: 1;
+  min-height: var(--control-height);
+  padding: 0 8px;
+  border-radius: var(--control-radius);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.primary {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.primary:hover {
+  background: color-mix(in oklab, var(--foreground) 90%, var(--background));
+}
+
+.secondary {
+  border: 1px solid var(--line);
+}
+
+.secondary:hover {
+  background: var(--hover);
+}
+
+#open {
+  flex-basis: 100%;
+}
+
+#status:empty {
+  display: none;
+}
+
+#status.error {
+  color: var(--danger);
+}
+
+#note {
+  font-size: 13px;
+}
+
+#install {
+  align-self: flex-start;
+  border-bottom: 1px solid currentColor;
+  font-weight: 600;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#languages {
+  display: flex;
+  gap: 12px;
+}
+
+#languages button {
+  padding: 0;
+  border-bottom: 1px solid transparent;
+}
+
+#languages button:hover {
+  color: var(--foreground);
+}
+
+#languages button[aria-pressed="true"] {
+  border-color: var(--foreground);
+  color: var(--foreground);
+}
