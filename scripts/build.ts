@@ -51,5 +51,5 @@ for (const [browser, target] of Object.entries(TARGETS)) {
     JSON.stringify(target.manifest, null, 2),
   );
 }
-const archive = `../sontsa-extension-chrome-${version}.zip`;
+const archive = "../sontsa-extension-chrome.zip";
 await $`cd dist/chrome && zip -qr -X ${archive} .`;

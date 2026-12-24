@@ -402,3 +402,40 @@ test("lowers the resolution of a very long page and cuts it", async () => {
   ).toBe(false);
   await finish(popup, "Escape");
 });
+
+test("offers a new version and hides the button when there is none", async () => {
+  await page.goto(`http://localhost:${server.port}/short`);
+  const remember = (popup: Page, version: string) =>
+    popup.evaluate((version) => {
+      const check = { version, time: Date.now() };
+      localStorage.setItem("update", JSON.stringify(check));
+    }, version);
+  const first = await click();
+  await first.waitForSelector("#actions:not([hidden])");
+  await remember(first, "99.1.0");
+  await first.close();
+
+  const popup = await click();
+  await popup.waitForSelector("#actions:not([hidden])");
+  await popup.waitForSelector("#update:not([hidden])");
+  expect(await popup.$eval("#update", (item) => item.textContent)).toContain(
+    "99.1.0",
+  );
+  await shoot(popup, "update");
+  const opened = browser.waitForTarget((target) =>
+    target.url().includes("/docs/sontsa/browser-extension#update"),
+  );
+  await popup.keyboard.press("KeyU").catch(() => undefined);
+  await (await (await opened).asPage()).close();
+  await page.bringToFront();
+
+  const next = await click();
+  await next.waitForSelector("#actions:not([hidden])");
+  await remember(next, "0.0.1");
+  await next.close();
+  const last = await click();
+  await last.waitForSelector("#actions:not([hidden])");
+  await Bun.sleep(500);
+  expect(await last.$("#update:not([hidden])")).toBeNull();
+  await last.close();
+});

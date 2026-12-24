@@ -1,6 +1,6 @@
 # Texts for the extension stores
 
-The Chrome Web Store needs the archive `dist/sontsa-extension-chrome-<version>.zip`, the icon `icons/128.png` and the pictures from this folder. The App Store needs a separate app with the extension, signed with a certificate for the App Store. The extension for Safari now comes inside Sontsa for Mac.
+The Chrome Web Store needs the archive `dist/sontsa-extension-chrome.zip`, the icon `icons/128.png` and the pictures from this folder. The App Store needs a separate app with the extension, signed with a certificate for the App Store. The extension for Safari now comes inside Sontsa for Mac.
 
 Remove `key` from the manifest if the store refuses it. The store then gives the extension another identifier, which has to be added to `native_host.rs` in sontsa-desktop.
 
@@ -18,7 +18,7 @@ Captures a whole web page in one picture.
 - `scripting`: scrolls this page to capture all of it and returns it to its place.
 - `nativeMessaging`: passes the picture to the Sontsa app on the same computer when the user asks for it.
 
-The extension collects no data, makes no network requests and runs no remote code.
+The extension collects no data, makes no network requests and runs no remote code. Only a copy that was installed by hand asks GitHub for the latest version.
 
 ## English
 

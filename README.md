@@ -6,12 +6,12 @@ A browser extension of the [Sontsa](https://github.com/rus-inozemtsev/sontsa) sc
 
 ### Chrome
 
-1. Download `sontsa-extension-chrome-<version>.zip` from the [releases](https://github.com/rus-inozemtsev/sontsa-extension/releases) and unpack it into a folder that you will keep.
+1. Download [`sontsa-extension-chrome.zip`](https://github.com/rus-inozemtsev/sontsa-extension/releases/latest/download/sontsa-extension-chrome.zip) and unpack it into a folder that you will keep.
 2. Open `chrome://extensions` and turn on "Developer mode".
 3. Click "Load unpacked" and choose the folder.
 4. Pin Sontsa with the puzzle icon in the toolbar.
 
-To update, replace the files in the folder and click the reload icon of Sontsa on `chrome://extensions`.
+When there is a new version, the window of the extension shows a button with its number, which opens [the steps of the update](https://plotno.by/docs/sontsa/browser-extension#update): replace the files in the folder and click the reload icon of Sontsa on `chrome://extensions`.
 
 To open pictures in the app, you need [Sontsa for Mac](https://github.com/rus-inozemtsev/sontsa-desktop/releases/latest) 0.4.0 or newer. Open it once, so that Chrome finds it.
 
@@ -29,6 +29,7 @@ Click the icon, or press `⌃⇧S`, on the page. The extension scrolls through t
 | `S`     | Saves the picture to the downloads folder |
 | `C`     | Copies the picture                        |
 | `L`     | Changes the language                      |
+| `U`     | Opens the steps of the update             |
 | `Esc`   | Closes the window, also stops the capture |
 
 - Keep the window of the extension open and do not switch tabs during the capture. Chrome allows two captures per second, so a page of twenty screens takes about ten seconds.
@@ -43,7 +44,8 @@ It does not capture the content that scrolls inside small blocks and frames, and
 ## Privacy
 
 - The extension reads a page only after a click, and only that page: it has the permission `activeTab` and no access to websites. It has no background script.
-- The picture stays on your computer. The extension makes no network requests and stores only the chosen language.
+- The picture stays on your computer. The extension stores only the chosen language and the latest version.
+- When you open the window, an extension that was installed by hand asks GitHub for the latest version, at most once a day. GitHub sees your IP address. The extension from Safari or from a store makes no network requests, because it is updated for you.
 - `nativeMessaging` passes the picture to the Sontsa app when you press "Open in Sontsa", and in Safari also when you save it. `scripting` scrolls the page.
 
 ## Development

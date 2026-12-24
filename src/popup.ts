@@ -15,6 +15,7 @@ import {
   saveLanguage,
 } from "./messages";
 import { openPicture, savePicture, SontsaError } from "./sontsa";
+import { findUpdate } from "./update";
 
 /** Address from which the app can be downloaded. */
 const DOWNLOAD_URL =
@@ -25,6 +26,9 @@ const SITE_URL = "https://sontsa.plotno.by";
 
 /** Address of the website of the studio. */
 const STUDIO_URL = "https://plotno.by";
+
+/** Path of the steps of the update on the website of the studio. */
+const UPDATE_PATH = "/docs/sontsa/browser-extension#update";
 
 /** Largest height of the preview, in pixels. */
 const PREVIEW_LIMIT = 16_000;
@@ -59,6 +63,8 @@ let status: { select: (texts: Messages) => string; isError: boolean } = {
 let picture: (Picture & { name: string }) | undefined;
 /** Whether an action is running, so that a repeated key does not start it again. */
 let isBusy = false;
+/** New version of the extension. */
+let update: string | undefined;
 
 /** Shows the current status. */
 function renderStatus() {
@@ -73,8 +79,19 @@ function setStatus(select: (texts: Messages) => string, isError = false) {
   renderStatus();
 }
 
+/** Shows the button of the new version. It stays hidden during a capture, which a new tab would stop. */
+function renderUpdate() {
+  const button = get("update");
+  button.hidden = !update || screen === "busy";
+  const label = button.querySelector("span");
+  if (label && update) {
+    label.textContent = LANGUAGES[language].update(update);
+  }
+}
+
 function show(next: Screen) {
   screen = next;
+  renderUpdate();
   for (const id of ["busy", "actions", "problem"]) {
     get(id).hidden = id !== next;
   }
@@ -230,6 +247,23 @@ function copy() {
   });
 }
 
+/** Returns the part of an address that chooses the current language. */
+function getLanguagePath() {
+  return language === "en" ? "" : `/${language}`;
+}
+
+/** Looks for a new version and shows its button. */
+async function checkUpdate() {
+  update = await findUpdate();
+  renderUpdate();
+}
+
+/** Opens the steps of the update in a new tab and closes the window. */
+async function openUpdate() {
+  await api.tabs.create({ url: STUDIO_URL + getLanguagePath() + UPDATE_PATH });
+  window.close();
+}
+
 /**
  * Handles the keys of the window.
  *
@@ -248,6 +282,7 @@ function handleKey(event: KeyboardEvent) {
     KeyL: chooseNextLanguage,
     KeyS: screen === "actions" ? save : undefined,
     KeyC: screen === "actions" ? copy : undefined,
+    KeyU: update && screen !== "busy" ? openUpdate : undefined,
     Enter: isPreview && screen === "actions" && IS_MAC ? open : undefined,
   };
   const action = actions[event.code];
@@ -275,11 +310,12 @@ function translate() {
   for (const button of get("languages").children) {
     button.setAttribute("aria-pressed", String(button.id === language));
   }
-  const path = language === "en" ? "" : `/${language}`;
+  const path = getLanguagePath();
   get<HTMLAnchorElement>("website").href = SITE_URL + path;
   get<HTMLAnchorElement>("studio").href = STUDIO_URL + path;
   renderStatus();
   renderSize();
+  renderUpdate();
 }
 
 /** Changes the language of the window and remembers it. */
@@ -320,5 +356,7 @@ saveButton.addEventListener("click", save);
 get("copy").addEventListener("click", copy);
 get("cancel").addEventListener("click", () => window.close());
 get("again").addEventListener("click", capture);
+get("update").addEventListener("click", openUpdate);
 document.addEventListener("keydown", handleKey);
 void capture();
+void checkUpdate();

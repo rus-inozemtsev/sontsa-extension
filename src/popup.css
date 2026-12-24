@@ -173,6 +173,10 @@ kbd {
   background: var(--hover);
 }
 
+#update {
+  flex: none;
+}
+
 #open {
   flex-basis: 100%;
 }

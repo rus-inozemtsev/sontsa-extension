@@ -24,6 +24,7 @@ export type Messages = {
   failed: string;
   actionFailed: string;
   notInstalled: string;
+  update: (version: string) => string;
 };
 
 const en: Messages = {
@@ -48,6 +49,7 @@ const en: Messages = {
   actionFailed: "It did not work. Try again.",
   notInstalled:
     "Sontsa 0.4.0 or newer was not found. Install or update it, open it once and try again.",
+  update: (version) => `New version ${version}`,
 };
 
 const be: Messages = {
@@ -73,6 +75,7 @@ const be: Messages = {
   actionFailed: "Не атрымалася. Паспрабуйце яшчэ раз.",
   notInstalled:
     "Не знайшлі Sontsa 0.4.0 або навейшую. Усталюйце ці абнавіце яе, адкрыйце адзін раз і паспрабуйце зноў.",
+  update: (version) => `Новая версія ${version}`,
 };
 
 const ru: Messages = {
@@ -98,6 +101,7 @@ const ru: Messages = {
   actionFailed: "Не получилось. Попробуйте ещё раз.",
   notInstalled:
     "Не нашли Sontsa 0.4.0 или новее. Установите или обновите её, откройте один раз и попробуйте снова.",
+  update: (version) => `Новая версия ${version}`,
 };
 
 /** Texts by the codes of their languages, in the order of the switcher. */
