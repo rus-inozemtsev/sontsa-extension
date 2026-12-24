@@ -29,7 +29,7 @@ Capture a whole web page, from top to bottom, with one click.
 - Opens the picture in Sontsa for Mac, where you can add arrows and texts and send a link
 - Works from the keyboard
 - The picture stays on your computer
-- Source code is open under PolyForm Strict 1.0.0
+- Source code is open under PolyForm Strict 1.0.0 with additional permissions
 
 ## Беларуская
 
@@ -40,7 +40,7 @@ Capture a whole web page, from top to bottom, with one click.
 - Адкрывае здымак у Sontsa для Mac, дзе можна дадаць стрэлкі і тэксты і даслаць спасылку
 - Працуе з клавіятуры
 - Здымак застаецца на вашым камп’ютары
-- Адкрыты код, ліцэнзія PolyForm Strict 1.0.0
+- Адкрыты код, ліцэнзія PolyForm Strict 1.0.0 з дадатковымі дазволамі
 
 ## Русский
 
@@ -51,4 +51,4 @@ Capture a whole web page, from top to bottom, with one click.
 - Открывает снимок в Sontsa для Mac, где можно добавить стрелки и тексты и отправить ссылку
 - Работает с клавиатуры
 - Снимок остаётся на вашем компьютере
-- Открытый код, лицензия PolyForm Strict 1.0.0
+- Открытый код, лицензия PolyForm Strict 1.0.0 с дополнительными разрешениями

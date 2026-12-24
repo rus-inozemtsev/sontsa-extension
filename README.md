@@ -87,4 +87,4 @@ bun run test:browser
 
 ## License
 
-[PolyForm Strict License 1.0.0](LICENSE). The font Commissioner has its own license, `src/fonts/OFL.txt`.
+[PolyForm Strict License 1.0.0](LICENSE) with [additional permissions](ADDITIONAL-PERMISSIONS.md). The font Commissioner has its own license, `src/fonts/OFL.txt`.
