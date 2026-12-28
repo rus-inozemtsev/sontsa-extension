@@ -11,7 +11,7 @@
 import { $ } from "bun";
 import manifest from "../src/manifest.json";
 
-const SOURCE = "../the-book/assets/sontsa/app-icon.svg";
+const SOURCE = "../sontsa-desktop/src-tauri/icons/icon.svg";
 const CROPPED = "icons/icon.svg";
 
 const source = await Bun.file(SOURCE).text();
